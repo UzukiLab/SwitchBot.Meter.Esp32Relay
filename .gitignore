@@ -1,0 +1,10 @@
+# local settings (device MAC addresses etc.)
+src/user_config.h
+
+# build output
+.pio/
+build/
+*.bin
+*.elf
+*.map
+.vscode/
