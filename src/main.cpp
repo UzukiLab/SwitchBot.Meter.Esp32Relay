@@ -316,7 +316,7 @@ static void loadKnownMeters() {
     if (!sbIsMeterFamily(e[6])) continue;
     char addr[18];
     snprintf(addr, sizeof(addr), "%02x:%02x:%02x:%02x:%02x:%02x", e[0], e[1], e[2], e[3], e[4], e[5]);
-    if (!isAllowed(addr)) {  // v0.4.5: e.g. a neighbour's meter persisted by 0.4.4
+    if (!isAllowed(addr)) {  // v0.4.5: e.g. someone else's meter persisted by 0.4.4
       DIAG_BEGIN(d, "meter_removed");
       d.str("addr", addr).str("why", "not_allowlisted");
       diagCommit(d);

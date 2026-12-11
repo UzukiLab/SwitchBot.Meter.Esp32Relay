@@ -12,7 +12,7 @@
 //
 // Without Wi-Fi (boot scan + boot GATT run before Wi-Fi is started, exactly
 // as in v0.3.0): window == interval -> 100% duty cycle, the most aggressive
-// setting for the weak balcony meter.
+// setting for a distant meter with a weak signal.
 #define SBM_SCAN_INTERVAL_MS 100
 #define SBM_SCAN_WINDOW_MS 100
 //
@@ -23,7 +23,7 @@
 //    associations / very slow TCP), so the window must be < interval.
 //  - The meters advertise every few seconds and we count ALL received
 //    advertisements (n), so every percent of scan duty matters for the
-//    balcony meter (-95..-100 dBm): keep the duty as high as is safe.
+//    weakest meter (around -95..-100 dBm): keep the duty as high as is safe.
 //  - Wi-Fi traffic here is tiny (an HTTP poll every few minutes, NTP, mDNS)
 //    and Wi-Fi stays in modem sleep between DTIM beacons, so Wi-Fi needs
 //    short, regular gaps rather than a large share.
@@ -77,7 +77,7 @@
 
 // boot sequence: automatic gatt only for SwitchBot devices that are
 // meter-family or unknown type, with best boot-scan RSSI >= threshold,
-// and at most the N strongest (apartment: do not touch neighbours' devices).
+// and at most the N strongest (do not touch other people's devices nearby).
 // Manual `gatt` / `sbcmd` are not restricted.
 #define SBM_BOOT_GATT_MIN_RSSI (-65)
 #define SBM_BOOT_MAX_GATT 2
